@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   GLOBAL BODY BACKGROUND
+========================= */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(59, 130, 246, 0.25),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(99, 102, 241, 0.25),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #020617 0%,
+      #0f172a 50%,
+      #020617 100%
+    );
+
+  background-size: 200% 200%;
+  animation: bgMove 12s ease infinite;
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+@keyframes bgMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* =========================
+   LOGIN CARD GLOW EFFECT
+========================= */
+.login-card {
+  box-shadow:
+    0 0 40px rgba(59, 130, 246, 0.15),
+    0 0 80px rgba(99, 102, 241, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 60px rgba(59, 130, 246, 0.25),
+    0 0 100px rgba(99, 102, 241, 0.15);
+}
+
+/* ❌ REMOVED GLOBAL BLUR */
+/* body::before {
+  backdrop-filter: blur(6px);
+} */
+
+/* =========================
+   SMOOTH TRANSITIONS
+========================= */
+* {
+  transition: all 0.25s ease;
+}
+
+/* =========================
+   INPUT IMPROVEMENTS
+========================= */
+input {
+  outline: none;
+}
+
+/* =========================
+   SCROLLBAR (OPTIONAL CLEAN)
+========================= */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 100, 255, 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(59,130,246,0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(59,130,246,0.9);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(59,130,246,0.4);
+  }
+}
+
+.logo-glow {
+  animation: glowPulse 2s infinite ease-in-out;
+}
+.remote-cursor {
+  border-left: 2px solid red;
+}
